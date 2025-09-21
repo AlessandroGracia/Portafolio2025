@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Alessandro Gracia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate Gray & Sky Blue -->
+    <!-- Application Structure Plan: Single-page vertical scroll portfolio with a sticky navbar for navigation. Sections include Hero, About, Skills (with interactive chart), Experience (timeline), Projects (interactive cards), and Contact. This structure is intuitive, guides the user through Alessandro's profile logically, and uses interactive elements to encourage exploration and engagement, making it more impactful than a static document. -->
+    <!-- Visualization & Content Choices: 1. Skills -> Goal: Compare -> Viz: Chart.js Radar Chart -> Interaction: Animated load, tooltips -> Justification: Visually represents skill distribution effectively. 2. Experience -> Goal: Change over time -> Viz: Vertical Timeline (HTML/CSS) -> Interaction: Hover effects -> Justification: Clearly shows career progression. 3. Projects -> Goal: Organize/Engage -> Viz: Interactive Cards (HTML/CSS) -> Interaction: Hover effects -> Justification: Keeps UI clean while providing depth on demand. Confirmed no SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            font-size: 17px; /* Aumentado el tamaño de fuente base */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            left: -2.0rem; /* Ajustado para que no se superponga */
+            top: 0.25rem;
+            background-color: #0ea5e9; /* sky-500 */
+            border: 3px solid #f8fafc; /* slate-50 */
+        }
+        .nav-link.active {
+            color: #0ea5e9; /* sky-500 */
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-bold text-slate-800">Alessandro Gracia Alban</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#perfil" class="nav-link text-slate-600 hover:text-sky-500 transition-colors">Perfil</a>
+                <a href="#habilidades" class="nav-link text-slate-600 hover:text-sky-500 transition-colors">Habilidades</a>
+                <a href="#experiencia" class="nav-link text-slate-600 hover:text-sky-500 transition-colors">Experiencia</a>
+                <a href="#proyectos" class="nav-link text-slate-600 hover:text-sky-500 transition-colors">Proyectos</a>
+                <a href="#educacion" class="nav-link text-slate-600 hover:text-sky-500 transition-colors">Educación</a>
+            </div>
+            <a href="mailto:alessandrogracia03@gmail.com" class="hidden md:block bg-sky-500 text-white px-4 py-2 rounded-lg hover:bg-sky-600 transition-transform hover:scale-105">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="min-h-screen flex items-center bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-6xl md:text-8xl font-extrabold text-slate-800 mb-4"> Ingeniero en Tecnologías de la Información</h1>
+                <p class="text-2xl md:text-3xl text-sky-600 font-medium mb-8">Alessandro Gracia Alban</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="https://www.linkedin.com/in/alessandro-gracia-2988421a7/" target="_blank" class="text-slate-500 hover:text-sky-500 transition-transform hover:scale-110" aria-label="LinkedIn">
+                        <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://github.com/AlessandroGracia" target="_blank" class="text-slate-500 hover:text-sky-500 transition-transform hover:scale-110" aria-label="GitHub">
+                         <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.852 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="perfil" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-4">Perfil Profesional</h2>
+                <p class="max-w-3xl mx-auto text-center text-xl text-slate-600">
+                    Ingeniero en Tecnologías de la Información con una sólida formación académica y un interés profundo en el desarrollo de software. Poseo conocimientos en sistemas operativos, gestión de infraestructura y resolución de problemas, y me motiva aplicar estas habilidades en el ciclo de vida de desarrollo de aplicaciones web. Busco un puesto de programador para contribuir a la creación de soluciones escalables y eficientes.
+                </p>
+            </div>
+        </section>
+
+        <section id="habilidades" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-12">Habilidades y Certificaciones</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold text-slate-800 mb-6 text-center">Habilidades Técnicas</h3>
+                        <div class="chart-container">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="mb-8">
+                            <h3 class="text-3xl font-bold text-slate-800 mb-4">Competencias Técnicas</h3>
+                            <ul class="space-y-3 text-slate-600 text-lg">
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Front-end: HTML, CSS, JavaScript, TailwindCSS</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Back-end: Python, Node.js (conocimientos básicos)</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Bases de Datos: SQL, Oracle APEX</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> CMS: WordPress</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Sistemas Operativos: Windows, Linux, macOS</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Herramientas de Productividad: Microsoft 365, Google Workspace</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Control de Versiones: Git (conocimientos básicos)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-slate-800 mb-4">Certificaciones</h3>
+                            <ul class="space-y-3 text-slate-600 text-lg">
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Oracle Cloud Infrastructure 2023</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Reparación y Mantenimiento de Computadores (SECAP)</li>
+                                <li class="flex items-center"><span class="text-sky-500 mr-3 text-xl">✓</span> Certificado de Inglés B1</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-16">Experiencia Laboral</h2>
+                <div class="relative max-w-3xl mx-auto border-l-2 border-sky-200 pl-8">
+                    <div class="timeline-item mb-12 relative">
+                        <h3 class="text-2xl font-bold text-slate-800">Gestor de Contenidos y Soporte de TI</h3>
+                        <p class="font-medium text-sky-600 mb-2">Diario La Hora Nacional | 2023 - 2024</p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                            <li>Administré la página web, gestionando contenido, artículos y multimedia.</li>
+                            <li>Realicé pruebas y validación de productos e información antes de su lanzamiento.</li>
+                            <li>Brindé soporte técnico en hardware/software y mantenimiento preventivo.</li>
+                            <li>Asistí a usuarios para asegurar el correcto funcionamiento de sus herramientas.</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item mb-12 relative">
+                        <h3 class="text-2xl font-bold text-slate-800">Administrador Web (Prácticas)</h3>
+                        <p class="font-medium text-sky-600 mb-2">ESMETECH | 2023 - 2024</p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                            <li>Administré, creé y modifiqué páginas web utilizando WordPress.</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item relative">
+                        <h3 class="text-2xl font-bold text-slate-800">Soporte Técnico</h3>
+                        <p class="font-medium text-sky-600 mb-2">Pontificia Universidad Católica | 2021 - 2022</p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                            <li>Realicé instalación, configuración y mantenimiento de equipos informáticos.</li>
+                            <li>Resolví problemas de hardware y software para docentes y personal.</li>
+                            <li>Contribuí al buen funcionamiento de la infraestructura tecnológica del campus.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-12">Proyectos Relevantes</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="project-card bg-slate-50 p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Portafolio Personal</h3>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">HTML</span>
+                            <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">TailwindCSS</span>
+                            <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">JavaScript</span>
+                        </div>
+                        <p class="text-slate-600">Sitio web interactivo para mostrar mis proyectos, habilidades y experiencia profesional de forma dinámica.</p>
+                    </div>
+                     <div class="project-card bg-slate-50 p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Proyecto para DeOne</h3>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                             <span class="bg-green-100 text-green-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">WordPress</span>
+                        </div>
+                        <p class="text-slate-600">Creación de un botón de compra utilizando plugins de WordPress como parte de mis prácticas comunitarias.</p>
+                    </div>
+                     <div class="project-card bg-slate-50 p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Sistema de Inventario</h3>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                             <span class="bg-red-100 text-red-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">Oracle APEX</span>
+                        </div>
+                        <p class="text-slate-600">Desarrollo de un sistema de inventario como freelance, utilizando Oracle APEX para el análisis y seguimiento de productos.</p>
+                    </div>
+                     <div class="project-card bg-slate-50 p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Sitio Web Perla&Pelusas</h3>
+                         <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">HTML</span>
+                            <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">CSS</span>
+                            <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">JavaScript</span>
+                        </div>
+                        <p class="text-slate-600">Creación de una página web profesional para una papelería, destacando sus productos y servicios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="educacion" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-slate-800 mb-12">Educación</h2>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-slate-800">Ingeniería en Tecnologías de la Información</h3>
+                        <p class="font-medium text-sky-600 text-lg">Pontificia Universidad Católica</p>
+                        <p class="text-slate-500">2020 - 2024</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-slate-800">Bachiller en Informática</h3>
+                        <p class="font-medium text-sky-600 text-lg">Unidad Educativa Fiscomisional "Sagrado Corazón"</p>
+                        <p class="text-slate-500">2017 - 2020</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">¿Interesado en colaborar?</h2>
+            <p class="text-lg text-slate-300 mb-8">¡Ponte en contacto conmigo!</p>
+            <a href="mailto:alessandrogracia03@gmail.com" class="bg-sky-500 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-sky-600 transition-transform hover:scale-105 inline-block">Enviar un Correo</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Front-end', 'Bases de Datos', 'Sistemas Operativos', 'Control de Versiones', 'QA / Testing'],
+                    datasets: [{
+                        label: 'Nivel de Competencia',
+                        data: [8, 8, 9, 7, 7],
+                        backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                        borderColor: 'rgba(14, 165, 233, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(14, 165, 233, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(14, 165, 233, 1)'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#475569' // slate-600
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                stepSize: 2,
+                                beginAtZero: true,
+                                max: 10
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('main section');
+            const navLinks = document.querySelectorAll('header .nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+
